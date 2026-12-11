@@ -1,0 +1,17 @@
+name = "formal_conjectures_proofs"
+keywords = ["math"]
+defaultTargets = ["FormalConjecturesProofs"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "FormalConjecturesProofs"
+globs = ["FormalConjecturesProofs.+"]
