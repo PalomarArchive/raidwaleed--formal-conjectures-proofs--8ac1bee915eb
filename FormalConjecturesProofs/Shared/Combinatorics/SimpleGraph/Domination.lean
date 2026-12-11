@@ -13,12 +13,12 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib.Combinatorics.SimpleGraph.Clique
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Prod
-import Mathlib.Order.Lattice.Nat
-
+public import Mathlib.Combinatorics.SimpleGraph.Clique
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Prod
+public import Mathlib.Order.Lattice.Nat
 
 /-!
 Dominating sets and domination numbers
@@ -39,6 +39,8 @@ Main definitions
 Future work should extend this file with connected, independent, and power
 variants as well as domination-related lemmas.
 -/
+
+@[expose] public section
 
 namespace SimpleGraph
 

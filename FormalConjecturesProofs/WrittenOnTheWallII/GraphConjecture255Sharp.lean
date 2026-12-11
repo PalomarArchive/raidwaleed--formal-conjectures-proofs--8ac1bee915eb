@@ -13,10 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-
-import Mathlib
-import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Domination
+public import Mathlib
+public import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Domination
 
 /-!
 # Written on the Wall II - Conjecture 255
@@ -55,6 +55,7 @@ this is the conjectured constant. For $t \ge 3$ no larger constant works, so the
 fails for every $t \ge 3$.
 -/
 
+@[expose] public section
 
 namespace WrittenOnTheWallII.GraphConjecture255
 

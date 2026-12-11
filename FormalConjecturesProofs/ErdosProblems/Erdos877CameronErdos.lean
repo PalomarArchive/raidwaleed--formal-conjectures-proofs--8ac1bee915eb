@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib
-import FormalConjecturesProofs.Shared.Combinatorics.Basic
+public import Mathlib
+public import FormalConjecturesProofs.Shared.Combinatorics.Basic
 
 /-!
 # Erdős Problem 877
@@ -35,6 +36,7 @@ import FormalConjecturesProofs.Shared.Combinatorics.Basic
   1885--1911.
 -/
 
+@[expose] public section
 
 open Filter Asymptotics Real
 

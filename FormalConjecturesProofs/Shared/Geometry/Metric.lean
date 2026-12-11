@@ -13,16 +13,18 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesProofs.Shared.Data.Sym.Sym2
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Finset.Sym
-import Mathlib.Data.Nat.Choose.Basic
-import Mathlib.Data.Sym.Card
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Order.Lattice.Nat
-import Mathlib.Topology.MetricSpace.Defs
+public import FormalConjecturesProofs.Shared.Data.Sym.Sym2
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Finset.Sym
+public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Sym.Card
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Order.Lattice.Nat
+public import Mathlib.Topology.MetricSpace.Defs
 
+@[expose] public section
 
 open scoped Finset
 

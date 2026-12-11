@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib
-import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Coloring.Vertex
+public import Mathlib
+public import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Coloring.Vertex
 
 /-!
 # Erdős Problem 762
@@ -28,6 +29,7 @@ import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Coloring.Vertex
   arXiv:2408.02400 (2024).
 -/
 
+@[expose] public section
 
 namespace Erdos762
 

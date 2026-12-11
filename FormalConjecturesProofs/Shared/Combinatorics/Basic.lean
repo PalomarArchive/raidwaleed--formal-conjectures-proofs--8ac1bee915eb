@@ -13,12 +13,14 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import FormalConjecturesProofs.Shared.Combinatorics.AP.Basic
-import Mathlib.Algebra.Order.Sub.Unbundled.Basic
-import Mathlib.Analysis.Normed.Field.Lemmas
-import Mathlib.Order.CompletePartialOrder
+public import FormalConjecturesProofs.Shared.Combinatorics.AP.Basic
+public import Mathlib.Algebra.Order.Sub.Unbundled.Basic
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Order.CompletePartialOrder
 
+@[expose] public section
 
 open Function Set
 open scoped Pointwise

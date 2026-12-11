@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib
+public import Mathlib
 
 /-!
 # Erdős Problem 860
@@ -28,6 +29,7 @@ import Mathlib
   (1992), 34-50. [PDF](https://hrj.episciences.org/125/pdf)
 -/
 
+@[expose] public section
 
 open Filter Asymptotics
 

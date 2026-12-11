@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib
-import FormalConjecturesProofs.Shared.SetTheory.Ordinal.PartitionRelation
+public import Mathlib
+public import FormalConjecturesProofs.Shared.SetTheory.Ordinal.PartitionRelation
 
 /-!
 # Erdős Problem 590
@@ -27,6 +28,7 @@ import FormalConjecturesProofs.Shared.SetTheory.Ordinal.PartitionRelation
  - [La73] Larson, Jean A., A short proof of a partition theorem for the ordinal {$\omega \sp{\omega }$}. Ann. Math. Logic (1973/74), 129-145.
 -/
 
+@[expose] public section
 
 open Cardinal Ordinal
 

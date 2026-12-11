@@ -13,12 +13,12 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib.Algebra.Module.NatInt
-import Mathlib.Data.ENat.Lattice
-import Mathlib.Data.Set.Card
-import Mathlib.Tactic.IntervalCases
-
+public import Mathlib.Algebra.Module.NatInt
+public import Mathlib.Data.ENat.Lattice
+public import Mathlib.Data.Set.Card
+public import Mathlib.Tactic.IntervalCases
 
 /-! # Arithmetic Progressions
 
@@ -30,6 +30,8 @@ Main definitions:
 - `Set.IsAPOfLength (s : Set α) (l : ℕ∞)` : predicate asserting that `s` is the set consisting
   of an arithmetic progression of length `l`, for some some first term and difference.
 -/
+
+@[expose] public section
 
 variable {α : Type*} [AddCommMonoid α]
 

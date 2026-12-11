@@ -13,9 +13,10 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib
-import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Domination
+public import Mathlib
+public import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Domination
 
 /-!
 # Written on the Wall II - Conjecture 401a
@@ -27,6 +28,7 @@ The register (checked 9 December 2026) lists this conjecture as open. Zixuan He 
 preprint: [doi:10.5281/zenodo.24665964](https://doi.org/10.5281/zenodo.24665964).
 -/
 
+@[expose] public section
 
 namespace WrittenOnTheWallII.GraphConjecture401a
 

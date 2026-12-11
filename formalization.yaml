@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Formalized Proofs of 13 Solved Problems from Formal Conjectures"
+  description: >-
+    Standalone Mathlib-only Lean 4 formalizations of 13 solved statements from
+    google-deepmind/formal-conjectures across Erdős Problems (#214, #590, #762,
+    #860, #877, #1041, #1100, #1127), Ben Green's Open Problems (#22), and
+    Written on the Wall II (#255 sharpness, #401a counterexample).
+  authors: ["Raidh Shaaz Waleed"]
+  responsible_maintainers: ["Raidh Shaaz Waleed"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO", "math.NT", "math.CV"]
+  msc2020: ["05C15", "05C69", "11B75", "11N25", "30C15", "03E02"]
+
+sources:
+  - title: "Google DeepMind Formal Conjectures"
+    type: "other"
+    relationship: "builds-on"
+    location: "https://github.com/google-deepmind/formal-conjectures"
+    note: "Problem statements and shared FormalConjecturesForMathlib definitions are adapted under Apache-2.0."
+
+status:
+  scope: >-
+    Complete sorry-free Lean 4 proofs of all 13 solved research statements listed
+    in comparator.json using only standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex", "Gemini"]
+      framework: "AI-assisted Lean 4 formalization"
+      tool_setup: "AI agents drafted and verified the Lean 4 proofs against Mathlib v4.33.1."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local macOS workstation"
+  spend_usd: "not tracked"
+  notes: "Developed with substantial AI assistance; all proofs are machine-checked by Lean 4."
+
+fidelity:
+  divergences: >-
+    Each theorem statement matches the exact declaration type in google-deepmind/formal-conjectures.
+
+review:
+  status: "reviewed in Formal Conjectures PRs"
+  reviewers: ["bocowgill", "codrut3"]
+  notes: >-
+    Statements and proofs were originally submitted in google-deepmind/formal-conjectures
+    PRs #10135, #10137, #10138, and #10141-#10150 and moved to this standalone
+    repository per CONTRIBUTING.md proof-length and Palomar registry guidelines.
+
+alignment:
+  statements:
+    - source: "Green's Open Problem 22 (lower bound 9)"
+      lean: "Green22.green_22.variants.lower_nine"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 1127 (Erdős-Hajnal)"
+      lean: "Erdos1127.erdos_1127.variants.erdos_hajnal"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 1127 (Erdős-Kakutani)"
+      lean: "Erdos1127.erdos_1127.variants.erdos_kakutani"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 590 (n >= 3 false)"
+      lean: "Erdos590.erdos_590.variants.ge_three_false"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 877 (Cameron-Erdős)"
+      lean: "Erdos877.erdos_877.variants.cameron_erdos"
+      module: "Solution"
+      status: "proved"
+    - source: "Written on the Wall II Conjecture 255 (sharpness)"
+      lean: "WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 762 (Steiner)"
+      lean: "Erdos762.erdos_762.variants.steiner"
+      module: "Solution"
+      status: "proved"
+    - source: "Written on the Wall II Conjecture 401a (counterexample)"
+      lean: "WrittenOnTheWallII.GraphConjecture401a.conjecture401a"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 214 (EGMRSS)"
+      lean: "Erdos214.erdos_214.variants.egmrss"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 214 (Juhász 12 points)"
+      lean: "Erdos214.erdos_214.variants.juhasz_twelve_points"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 1100 (Erdős-Tenenbaum)"
+      lean: "Erdos1100.erdos_1100.variants.erdos_tenenbaum_g"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 860 (Erdős-Selfridge lower bound)"
+      lean: "Erdos860.erdos_860.variants.erdos_selfridge_lower"
+      module: "Solution"
+      status: "proved"
+    - source: "Erdős Problem 1041 (two roots in a component)"
+      lean: "Erdos1041.exists_connected_component_contains_two_roots"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: "Lean 4, Mathlib, and Google DeepMind Formal Conjectures."

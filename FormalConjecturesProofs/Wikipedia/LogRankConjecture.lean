@@ -13,9 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-
-import Mathlib
+public import Mathlib
 
 /-!
 # The log-rank conjecture
@@ -41,6 +41,7 @@ $D(f) = O(\sqrt{\operatorname{rank}(M_f)} \log_2 \operatorname{rank}(M_f))$, and
   [arXiv:2311.18524](https://arxiv.org/abs/2311.18524) (2023).
 -/
 
+@[expose] public section
 
 namespace LogRankConjecture
 

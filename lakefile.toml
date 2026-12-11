@@ -1,6 +1,6 @@
 name = "formal_conjectures_proofs"
 keywords = ["math"]
-defaultTargets = ["FormalConjecturesProofs"]
+defaultTargets = ["Challenge", "Solution", "FormalConjecturesProofs"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -15,3 +15,13 @@ rev = "v4.33.1"
 [[lean_lib]]
 name = "FormalConjecturesProofs"
 globs = ["FormalConjecturesProofs.+"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

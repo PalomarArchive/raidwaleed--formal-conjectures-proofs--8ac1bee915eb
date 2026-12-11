@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib
+public import Mathlib
 
 /-!
 # Resolution of singularities
@@ -49,6 +50,7 @@ one asks instead that $Y$ be regular.
   threefolds](https://doi.org/10.1016/j.jalgebra.2019.02.017), J. Algebra 529 (2019), 268--535.
 -/
 
+@[expose] public section
 
 open CategoryTheory
 

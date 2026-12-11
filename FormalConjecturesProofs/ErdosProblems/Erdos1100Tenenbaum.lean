@@ -13,8 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
+module
 
-import Mathlib
+public import Mathlib
 
 /-!
 # Erdős Problem 1100
@@ -34,6 +35,7 @@ import Mathlib
 The function $\tau_\perp(n)$ is called $\tau_r(n)$ in [Er81h] and $f(n)$ in [ErHa78] and [ErTe89].
 -/
 
+@[expose] public section
 
 open Filter Asymptotics
 open scoped ArithmeticFunction.omega
