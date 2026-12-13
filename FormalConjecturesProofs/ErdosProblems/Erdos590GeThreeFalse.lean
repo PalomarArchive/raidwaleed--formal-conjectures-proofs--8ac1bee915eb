@@ -140,7 +140,7 @@ theorem erdos_590.variants.ge_three_false {n : ℕ} (h : 3 ≤ n) :
                 (Nat.add_lt_add_right (Nat.add_lt_add_right h1 k₀) 1))
             · exact Prod.Lex.right _ (by rw [h1]; exact Prod.Lex.right _ h2))
           rcases Prod.Lex.lt_iff.mp hlt with h1 | ⟨_, h2⟩
-          · exact absurd (ULift.ext _ _ ((hconst _ _).trans (hconst _ _).symm)) (ne_of_lt h1)
+          · exact absurd (ULift.ext ((hconst _ _).trans (hconst _ _).symm)) (ne_of_lt h1)
           · exact h2),
         fun y => (hfst (show mk₂ a 0 y ≤ mk₂ a 1 y₀ from
           Prod.Lex.le_iff.mpr (Or.inr ⟨rfl,
@@ -148,7 +148,7 @@ theorem erdos_590.variants.ge_three_false {n : ℕ} (h : 3 ≤ n) :
           (hk₀ ▸ le_csSup hbdd ⟨1, rfl⟩),
         fun b y => by
           apply Equiv.injective ofLex
-          exact Prod.ext (ULift.ext _ _ (hconst b y)) rfl⟩
+          exact Prod.ext (ULift.ext (hconst b y)) rfl⟩
     have hr0 : Nonempty R := Ordinal.type_ne_zero_iff_nonempty.mp
       (ne_of_gt (by rw [Ordinal.type_toType, ho]; exact pow_pos Ordinal.omega0_pos _))
     obtain ⟨r₀⟩ := hr0

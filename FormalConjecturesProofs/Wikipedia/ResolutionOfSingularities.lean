@@ -126,7 +126,7 @@ theorem exists_not_hasResolution_of_not_perfectField (k : Type u) [Field k]
     exact hk (PerfectRing.toPerfectField k p)
   obtain ⟨a, ha⟩ := ha
   let P : Polynomial k := Polynomial.X ^ p - Polynomial.C a
-  have hP : Irreducible P := X_pow_sub_C_irreducible_of_prime hp ha
+  have hP : Irreducible P := irreducible_X_pow_sub_C_of_prime hp ha
   have : Fact (Irreducible P) := ⟨hP⟩
   let K : Type u := AdjoinRoot P
   let X : Scheme.{u} := Spec (.of K)
@@ -190,7 +190,17 @@ theorem exists_not_hasResolution_of_not_perfectField (k : Type u) [Field k]
     (Ideal.Quotient.mk J (mkB Polynomial.X)) (by
       have hval : Polynomial.eval₂ (algebraMap k (B ⧸ J))
           (Ideal.Quotient.mk J (mkB Polynomial.X)) P = Ideal.Quotient.mk J (mkB P) := by
-        simp [P, Polynomial.eval₂_sub, Polynomial.eval₂_C, mkB]
+        have hmk_sub (x y : B) :
+            Ideal.Quotient.mk J (x - y) = Ideal.Quotient.mk J x - Ideal.Quotient.mk J y := rfl
+        have hmk_pow (x : B) (m : ℕ) :
+            Ideal.Quotient.mk J (x ^ m) = (Ideal.Quotient.mk J x) ^ m := by
+          induction m with
+          | zero => rfl
+          | succ m ih => rw [pow_succ, pow_succ, ← ih]; rfl
+        dsimp only [P]
+        rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C,
+          map_sub mkB, map_pow mkB, hmk_sub, hmk_pow,
+          show mkB (Polynomial.C a) = algebraMap k B a from mkB.commutes a]
         rfl
       change Polynomial.eval₂ (algebraMap k (B ⧸ J)) _ P = 0
       rw [hval, Ideal.Quotient.eq_zero_iff_mem]

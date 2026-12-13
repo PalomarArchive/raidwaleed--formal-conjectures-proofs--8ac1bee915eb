@@ -1,6 +1,6 @@
 # Formal Conjectures Proofs (Lean 4)
 
-Standalone, sorry-free Lean 4 (`v4.33.1`, Mathlib only) proofs for theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
+Standalone, sorry-free Lean 4 (`v4.36.0`, Mathlib only) proofs for theorems from [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures).
 
 Shared definitions under `FormalConjecturesProofs/Shared/` are adapted from `FormalConjecturesForMathlib` under the Apache-2.0 license.
 

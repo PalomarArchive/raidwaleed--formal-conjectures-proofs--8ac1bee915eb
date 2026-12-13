@@ -19,7 +19,7 @@ classification:
 sources:
   - title: "Google DeepMind Formal Conjectures"
     type: "other"
-    relationship: "builds-on"
+    relationship: "formalizes"
     location: "https://github.com/google-deepmind/formal-conjectures"
     note: "Problem statements and shared FormalConjecturesForMathlib definitions are adapted under Apache-2.0."
 
@@ -36,7 +36,7 @@ automation:
     - method: "agent"
       models: ["OpenAI Codex", "Gemini"]
       framework: "AI-assisted Lean 4 formalization"
-      tool_setup: "AI agents drafted and verified the Lean 4 proofs against Mathlib v4.33.1."
+      tool_setup: "AI agents drafted and verified the Lean 4 proofs against Mathlib v4.36.0."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
