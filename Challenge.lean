@@ -15,9 +15,9 @@ public import Mathlib
 open scoped Pointwise Cardinal
 
 @[to_additive IsSumFree]
-def IsProductFree {M : Type*} [Mul M] (S : Set M) : Prop := Disjoint (S * S) S
+def IsProductFree.{u_2} {M : Type u_2} [Mul M] (S : Set M) : Prop := Disjoint (S * S) S
 
-def PairwiseDistinctDistances {X : Type*} [Dist X] (A : Set X) : Prop :=
+def PairwiseDistinctDistances {X : Type*} [MetricSpace X] (A : Set X) : Prop :=
   ∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A, ∀ w ∈ A,
     x ≠ y → z ≠ w → dist x y = dist z w → (x = z ∧ y = w) ∨ (x = w ∧ y = z)
 
@@ -38,22 +38,24 @@ def Cocolorable {V : Type*} (G : SimpleGraph V) (n : ℕ) : Prop :=
 noncomputable def cochromaticNumber {V : Type*} (G : SimpleGraph V) : ℕ∞ :=
   ⨅ n ∈ Set.ofPred G.Cocolorable, (n : ℕ∞)
 
-def IsTotalDominating {α : Type*} (G : SimpleGraph α) (D : Set α) : Prop :=
+variable {α : Type*} {G : SimpleGraph α}
+
+def IsTotalDominating (G : SimpleGraph α) (D : Set α) : Prop :=
   ∀ v, ∃ w ∈ D, G.Adj v w
 
 @[mk_iff]
-structure IsTotalNDominatingSet {α : Type*} (G : SimpleGraph α) (n : ℕ) (D : Finset α) : Prop where
+structure IsTotalNDominatingSet (n : ℕ) (D : Finset α) : Prop where
   isTotalDominating : G.IsTotalDominating D
   card_eq : D.card = n
 
-noncomputable def totalDominationNumber {α : Type*} (G : SimpleGraph α) : ℕ :=
+noncomputable def totalDominationNumber (G : SimpleGraph α) : ℕ :=
   sInf {n | ∃ D : Finset α, G.IsTotalNDominatingSet n D}
 
-def IsKDominating {α : Type*} [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
+def IsKDominating (G : SimpleGraph α) [DecidableRel G.Adj]
     (k : ℕ) (D : Finset α) : Prop :=
   ∀ v ∉ D, k ≤ (D.filter (G.Adj v)).card
 
-noncomputable def kDominationNumber {α : Type*} [DecidableEq α] (G : SimpleGraph α)
+noncomputable def kDominationNumber (G : SimpleGraph α)
     [DecidableRel G.Adj] (k : ℕ) : ℕ :=
   sInf {n | ∃ D : Finset α, G.IsKDominating k D ∧ D.card = n}
 
