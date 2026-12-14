@@ -5,18 +5,59 @@ Licensed under the Apache License, Version 2.0.
 module
 
 public import Mathlib
-public import FormalConjecturesProofs.Shared.Combinatorics.Basic
-public import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Coloring.Vertex
-public import FormalConjecturesProofs.Shared.Combinatorics.SimpleGraph.Domination
-public import FormalConjecturesProofs.Shared.Geometry.Metric
-public import FormalConjecturesProofs.Shared.Geometry.Plane2D
-public import FormalConjecturesProofs.Shared.SetTheory.Ordinal.PartitionRelation
 
 /-!
 # Challenge Statements for 13 Solved Formal Conjectures Problems
 -/
 
 @[expose] public section
+
+open scoped Pointwise Cardinal
+
+@[to_additive IsSumFree]
+def IsProductFree {M : Type*} [Mul M] (S : Set M) : Prop := Disjoint (S * S) S
+
+def PairwiseDistinctDistances {X : Type*} [Dist X] (A : Set X) : Prop :=
+  ∀ x ∈ A, ∀ y ∈ A, ∀ z ∈ A, ∀ w ∈ A,
+    x ≠ y → z ≠ w → dist x y = dist z w → (x = z ∧ y = w) ∨ (x = w ∧ y = z)
+
+scoped[EuclideanGeometry] notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
+
+open Cardinal Ordinal in
+def OrdinalCardinalRamsey.{u} (α β : Ordinal.{u}) (c : Cardinal.{u}) : Prop :=
+  ∀ red blue : SimpleGraph α.ToType, IsCompl red blue →
+    (∃ s, red.IsClique s ∧ typeLT s = β) ∨
+    ∃ s, blue.IsClique s ∧ #s = c
+
+namespace SimpleGraph
+
+def Cocolorable {V : Type*} (G : SimpleGraph V) (n : ℕ) : Prop :=
+  ∃ coloring : V → Fin n,
+    ∀ i, G.induce {v | coloring v = i} = ⊥ ∨ G.induce {v | coloring v = i} = ⊤
+
+noncomputable def cochromaticNumber {V : Type*} (G : SimpleGraph V) : ℕ∞ :=
+  ⨅ n ∈ Set.ofPred G.Cocolorable, (n : ℕ∞)
+
+def IsTotalDominating {α : Type*} (G : SimpleGraph α) (D : Set α) : Prop :=
+  ∀ v, ∃ w ∈ D, G.Adj v w
+
+@[mk_iff]
+structure IsTotalNDominatingSet {α : Type*} (G : SimpleGraph α) (n : ℕ) (D : Finset α) : Prop where
+  isTotalDominating : G.IsTotalDominating D
+  card_eq : D.card = n
+
+noncomputable def totalDominationNumber {α : Type*} (G : SimpleGraph α) : ℕ :=
+  sInf {n | ∃ D : Finset α, G.IsTotalNDominatingSet n D}
+
+def IsKDominating {α : Type*} [DecidableEq α] (G : SimpleGraph α) [DecidableRel G.Adj]
+    (k : ℕ) (D : Finset α) : Prop :=
+  ∀ v ∉ D, k ≤ (D.filter (G.Adj v)).card
+
+noncomputable def kDominationNumber {α : Type*} [DecidableEq α] (G : SimpleGraph α)
+    [DecidableRel G.Adj] (k : ℕ) : ℕ :=
+  sInf {n | ∃ D : Finset α, G.IsKDominating k D ∧ D.card = n}
+
+end SimpleGraph
 
 namespace Green22
 open Finset Filter
