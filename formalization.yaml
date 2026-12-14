@@ -2,26 +2,77 @@
 version: "v0.4"
 
 project:
-  name: "Formalized Proofs of 13 Solved Problems from Formal Conjectures"
+  name: "Lean 4 Formalizations of 13 Solved Results from Formal Conjectures"
   description: >-
-    Standalone Mathlib-only Lean 4 formalizations of 13 solved statements from
-    google-deepmind/formal-conjectures across Erdős Problems (#214, #590, #762,
-    #860, #877, #1041, #1100, #1127), Ben Green's Open Problems (#22), and
-    Written on the Wall II (#255 sharpness, #401a counterexample).
+    Standalone Mathlib-only Lean 4 (v4.36.0) formalizations of 13 known mathematical results from
+    google-deepmind/formal-conjectures:
+    (1) Green's Open Problem 22 lower bound (N ≥ 9 for monochromatic x+y, xy in [1, N] with x,y ≥ 3);
+    (2) Erdős–Hajnal (Problem 1127): if ℵ₁ < 𝔠, ℝ is not a countable union of pairwise-distinct-distance sets;
+    (3) Erdős–Kakutani (Problem 1127): 𝔠 = ℵ₁ iff ℝ \ {0} is a countable union of ℚ-linearly-independent sets;
+    (4) Erdős Problem 590 (Specker/Galvin–Larson): ¬ OrdinalCardinalRamsey (ω^n) (ω^n) 3 for n ≥ 3;
+    (5) Cameron–Erdős (Problem 877): eventually 2^(n/4) < fm(n) maximal sum-free subsets of {1,…,n};
+    (6) WOWII Conjecture 255 sharpness: for t ≥ 2 and c > t/(t−1), some connected graph has γ_t = t and
+    t · maxEdgeNeighborhood < c · |center|;
+    (7) Steiner (Problem 762): there exists a finite graph with cliqueNum = 4, cochromaticNumber = 4,
+    chromaticNumber = 7;
+    (8) WOWII Conjecture 401a counterexample: disproves γ_2(G) ≤ 1 + ⌊Tmax / avgDisp⌋ for connected graphs
+    with |V| > 2;
+    (9) EGMRSS (Problem 214): 3 ≤ k ≤ 10¹² for red copies avoiding unit-distance sets in ℝ²;
+    (10) Juhász (Problem 214): ¬ HasRedCopies 12;
+    (11) Erdős–Tenenbaum (Problem 1100): g(k) ≤ 3 · (3 / 2^(2/3))^k for consecutive coprime divisors of
+    squarefree numbers;
+    (12) Erdős–Selfridge (Problem 860): for every ε > 0, infinitely many n satisfy (3 − ε) n ≤ h(n);
+    (13) Erdős Problem 1041: for monic f ∈ ℂ[X] of degree n ≥ 2 with all roots in the open unit disk,
+    some connected component of {z | ‖f(z)‖ < 1} contains at least two roots.
   authors: ["Raidh Shaaz Waleed"]
   responsible_maintainers: ["Raidh Shaaz Waleed"]
   license: "Apache-2.0"
 
 classification:
-  arxiv: ["math.CO", "math.NT", "math.CV"]
+  arxiv: ["math.CO", "math.NT", "math.CV", "math.LO"]
   msc2020: ["05C15", "05C69", "11B75", "11N25", "30C15", "03E02"]
 
 sources:
-  - title: "Google DeepMind Formal Conjectures"
+  - title: "Erdős Problems Database"
+    authors: ["Thomas Bloom"]
+    id: "https://www.erdosproblems.com/"
     type: "other"
+    location: "Problems 214 (EGMRSS 1975; Juhász 1979), 590, 762 (Steiner), 860 (Erdős–Selfridge), 877 (Cameron–Erdős 1990), 1041, 1100 (Erdős–Tenenbaum), and 1127 (Erdős–Hajnal; Erdős–Kakutani 1943)"
     relationship: "formalizes"
-    location: "https://github.com/google-deepmind/formal-conjectures"
-    note: "Problem statements and shared FormalConjecturesForMathlib definitions are adapted under Apache-2.0."
+    author_endorsement: "not-contacted"
+    note: >-
+      Formalizes the known classical theorems referenced in the cited Erdős Problems entries.
+  - title: "100 Open Problems"
+    authors: ["Ben Green"]
+    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
+    type: "other"
+    location: "Problem 22 (trivial lower bound N ≥ 9)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formalizes the elementary lower bound 9 ≤ N for the monochromatic sum-product threshold in Problem 22.
+  - title: "Written on the Wall II"
+    authors: ["Ermelinda DeLaViña"]
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf"
+    type: "other"
+    location: "Conjecture 255 (sharpness variant) and Conjecture 401a (counterexample)"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Formalizes the sharpness family for Conjecture 255 with fixed total domination number and a
+      counterexample disproving Conjecture 401a.
+  - title: "Google DeepMind Formal Conjectures"
+    authors: ["The Formal Conjectures Authors"]
+    id: "https://github.com/google-deepmind/formal-conjectures"
+    type: "other"
+    location: "PRs #10135, #10137, #10138, #10141–#10150"
+    relationship: "adapts"
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+    note: >-
+      Problem statements and shared FormalConjecturesForMathlib definitions are adapted under Apache-2.0
+      from the corresponding Formal Conjectures files and PRs. Shared definitions are inlined verbatim
+      in Challenge.lean (which imports only Mathlib) and mirrored under FormalConjecturesProofs/Shared/.
 
 status:
   scope: >-
@@ -49,12 +100,14 @@ fidelity:
     Each theorem statement matches the exact declaration type in google-deepmind/formal-conjectures.
 
 review:
-  status: "reviewed in Formal Conjectures PRs"
-  reviewers: ["bocowgill", "codrut3"]
+  status: "self-assessed"
+  reviewers: ["Raidh Shaaz Waleed"]
   notes: >-
-    Statements and proofs were originally submitted in google-deepmind/formal-conjectures
-    PRs #10135, #10137, #10138, and #10141-#10150 and moved to this standalone
-    repository per CONTRIBUTING.md proof-length and Palomar registry guidelines.
+    All 13 proofs were machine-checked with Lean 4 (v4.36.0) and lake comparator and reviewed by the
+    author (Raidh Shaaz Waleed). The corresponding pull requests (#10135, #10137, #10138, #10141–#10150)
+    were submitted to google-deepmind/formal-conjectures, where repository maintainers requested moving
+    long proofs to an external Palomar-registered repository per CONTRIBUTING.md; maintainer review of
+    the individual proof bodies has not been completed.
 
 alignment:
   statements:
@@ -62,11 +115,11 @@ alignment:
       lean: "Green22.green_22.variants.lower_nine"
       module: "Solution"
       status: "proved"
-    - source: "Erdős Problem 1127 (Erdős-Hajnal)"
+    - source: "Erdős Problem 1127 (Erdős–Hajnal)"
       lean: "Erdos1127.erdos_1127.variants.erdos_hajnal"
       module: "Solution"
       status: "proved"
-    - source: "Erdős Problem 1127 (Erdős-Kakutani)"
+    - source: "Erdős Problem 1127 (Erdős–Kakutani)"
       lean: "Erdos1127.erdos_1127.variants.erdos_kakutani"
       module: "Solution"
       status: "proved"
@@ -74,7 +127,7 @@ alignment:
       lean: "Erdos590.erdos_590.variants.ge_three_false"
       module: "Solution"
       status: "proved"
-    - source: "Erdős Problem 877 (Cameron-Erdős)"
+    - source: "Erdős Problem 877 (Cameron–Erdős)"
       lean: "Erdos877.erdos_877.variants.cameron_erdos"
       module: "Solution"
       status: "proved"
@@ -98,11 +151,11 @@ alignment:
       lean: "Erdos214.erdos_214.variants.juhasz_twelve_points"
       module: "Solution"
       status: "proved"
-    - source: "Erdős Problem 1100 (Erdős-Tenenbaum)"
+    - source: "Erdős Problem 1100 (Erdős–Tenenbaum)"
       lean: "Erdos1100.erdos_1100.variants.erdos_tenenbaum_g"
       module: "Solution"
       status: "proved"
-    - source: "Erdős Problem 860 (Erdős-Selfridge lower bound)"
+    - source: "Erdős Problem 860 (Erdős–Selfridge lower bound)"
       lean: "Erdos860.erdos_860.variants.erdos_selfridge_lower"
       module: "Solution"
       status: "proved"
