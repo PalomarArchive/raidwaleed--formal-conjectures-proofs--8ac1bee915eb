@@ -2,27 +2,26 @@
 version: "v0.4"
 
 project:
-  name: "Lean 4 Formalizations of 13 Solved Results from Formal Conjectures"
+  name: "Lean 4 Formalizations of 12 Solved Results from Formal Conjectures"
   description: >-
-    Standalone Mathlib-only Lean 4 (v4.36.0) formalizations of 13 known mathematical results from
-    google-deepmind/formal-conjectures:
-    (1) Green's Open Problem 22 lower bound (N ≥ 9 for monochromatic x+y, xy in [1, N] with x,y ≥ 3);
-    (2) Erdős–Hajnal (Problem 1127): if ℵ₁ < 𝔠, ℝ is not a countable union of pairwise-distinct-distance sets;
-    (3) Erdős–Kakutani (Problem 1127): 𝔠 = ℵ₁ iff ℝ \ {0} is a countable union of ℚ-linearly-independent sets;
-    (4) Erdős Problem 590 (Specker/Galvin–Larson): ¬ OrdinalCardinalRamsey (ω^n) (ω^n) 3 for n ≥ 3;
-    (5) Cameron–Erdős (Problem 877): eventually 2^(n/4) < fm(n) maximal sum-free subsets of {1,…,n};
-    (6) WOWII Conjecture 255 sharpness: for t ≥ 2 and c > t/(t−1), some connected graph has γ_t = t and
+    Standalone Mathlib-only Lean 4 (v4.36.0) formalizations of 12 known mathematical results
+    adapted from google-deepmind/formal-conjectures:
+    (1) Erdős–Hajnal (Problem 1127): if ℵ₁ < 𝔠, ℝ is not a countable union of pairwise-distinct-distance sets;
+    (2) Erdős–Kakutani (Problem 1127): 𝔠 = ℵ₁ iff ℝ \ {0} is a countable union of ℚ-linearly-independent sets;
+    (3) Erdős Problem 590 (Specker/Galvin–Larson): ¬ OrdinalCardinalRamsey (ω^n) (ω^n) 3 for n ≥ 3;
+    (4) Cameron–Erdős (Problem 877): eventually 2^(n/4) < fm(n) maximal sum-free subsets of {1,…,n};
+    (5) WOWII Conjecture 255 sharpness: for t ≥ 2 and c > t/(t−1), some connected graph has γ_t = t and
     t · maxEdgeNeighborhood < c · |center|;
-    (7) Steiner (Problem 762): there exists a finite graph with cliqueNum = 4, cochromaticNumber = 4,
+    (6) Steiner (Problem 762): there exists a finite graph with cliqueNum = 4, cochromaticNumber = 4,
     chromaticNumber = 7;
-    (8) WOWII Conjecture 401a counterexample: disproves γ_2(G) ≤ 1 + ⌊Tmax / avgDisp⌋ for connected graphs
+    (7) WOWII Conjecture 401a counterexample: disproves γ_2(G) ≤ 1 + ⌊Tmax / avgDisp⌋ for connected graphs
     with |V| > 2;
-    (9) EGMRSS (Problem 214): 3 ≤ k ≤ 10¹² for red copies avoiding unit-distance sets in ℝ²;
-    (10) Juhász (Problem 214): ¬ HasRedCopies 12;
-    (11) Erdős–Tenenbaum (Problem 1100): g(k) ≤ 3 · (3 / 2^(2/3))^k for consecutive coprime divisors of
+    (8) EGMRSS (Problem 214): 3 ≤ k ≤ 10¹² for red copies avoiding unit-distance sets in ℝ²;
+    (9) Juhász (Problem 214): ¬ HasRedCopies 12;
+    (10) Erdős–Tenenbaum (Problem 1100): g(k) ≤ 3 · (3 / 2^(2/3))^k for consecutive coprime divisors of
     squarefree numbers;
-    (12) Erdős–Selfridge (Problem 860): for every ε > 0, infinitely many n satisfy (3 − ε) n ≤ h(n);
-    (13) Erdős Problem 1041: for monic f ∈ ℂ[X] of degree n ≥ 2 with all roots in the open unit disk,
+    (11) Erdős–Selfridge (Problem 860): for every ε > 0, infinitely many n satisfy (3 − ε) n ≤ h(n);
+    (12) Erdős Problem 1041: for monic f ∈ ℂ[X] of degree n ≥ 2 with all roots in the open unit disk,
     some connected component of {z | ‖f(z)‖ < 1} contains at least two roots.
   authors: ["Raidh Shaaz Waleed"]
   responsible_maintainers: ["Raidh Shaaz Waleed"]
@@ -42,15 +41,6 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Formalizes the known classical theorems referenced in the cited Erdős Problems entries.
-  - title: "100 Open Problems"
-    authors: ["Ben Green"]
-    id: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf"
-    type: "other"
-    location: "Problem 22 (trivial lower bound N ≥ 9)"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: >-
-      Formalizes the elementary lower bound 9 ≤ N for the monochromatic sum-product threshold in Problem 22.
   - title: "Written on the Wall II"
     authors: ["Ermelinda DeLaViña"]
     id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/wowiiaii.pdf"
@@ -61,22 +51,19 @@ sources:
     note: >-
       Formalizes the sharpness family for Conjecture 255 with fixed total domination number and a
       counterexample disproving Conjecture 401a.
-  - title: "Google DeepMind Formal Conjectures"
-    authors: ["The Formal Conjectures Authors"]
-    id: "https://github.com/google-deepmind/formal-conjectures"
-    type: "other"
-    location: "PRs #10135, #10137, #10138, #10141–#10150"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
     relationship: "adapts"
-    license: "Apache-2.0"
-    author_endorsement: "n/a"
     note: >-
-      Problem statements and shared FormalConjecturesForMathlib definitions are adapted under Apache-2.0
-      from the corresponding Formal Conjectures files and PRs. Shared definitions are inlined verbatim
-      in Challenge.lean (which imports only Mathlib) and mirrored under FormalConjecturesProofs/Shared/.
+      Adapts the Lean theorem statements and shared FormalConjecturesForMathlib definitions under
+      Apache-2.0 from google-deepmind/formal-conjectures PRs #10137, #10138, and #10141–#10150.
+      Shared definitions are inlined verbatim in Challenge.lean (which imports only Mathlib) and
+      mirrored under FormalConjecturesProofs/Shared/.
 
 status:
   scope: >-
-    Complete sorry-free Lean 4 proofs of all 13 solved research statements listed
+    Complete sorry-free Lean 4 proofs of all 12 solved research statements listed
     in comparator.json using only standard Lean axioms (propext, Classical.choice, Quot.sound).
   sorry_count: 0
   sorry_in_definitions: 0
@@ -103,18 +90,14 @@ review:
   status: "self-assessed"
   reviewers: ["Raidh Shaaz Waleed"]
   notes: >-
-    All 13 proofs were machine-checked with Lean 4 (v4.36.0) and lake comparator and reviewed by the
-    author (Raidh Shaaz Waleed). The corresponding pull requests (#10135, #10137, #10138, #10141–#10150)
+    All 12 proofs were machine-checked with Lean 4 (v4.36.0) and lake comparator and reviewed by the
+    author (Raidh Shaaz Waleed). The corresponding pull requests (#10137, #10138, #10141–#10150)
     were submitted to google-deepmind/formal-conjectures, where repository maintainers requested moving
     long proofs to an external Palomar-registered repository per CONTRIBUTING.md; maintainer review of
     the individual proof bodies has not been completed.
 
 alignment:
   statements:
-    - source: "Green's Open Problem 22 (lower bound 9)"
-      lean: "Green22.green_22.variants.lower_nine"
-      module: "Solution"
-      status: "proved"
     - source: "Erdős Problem 1127 (Erdős–Hajnal)"
       lean: "Erdos1127.erdos_1127.variants.erdos_hajnal"
       module: "Solution"
