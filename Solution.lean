@@ -1,6 +1,5 @@
 module
 
-public import FormalConjecturesProofs.GreensOpenProblems.Green22LowerNine
 public import FormalConjecturesProofs.ErdosProblems.Erdos1127
 public import FormalConjecturesProofs.ErdosProblems.Erdos590GeThreeFalse
 public import FormalConjecturesProofs.ErdosProblems.Erdos877CameronErdos

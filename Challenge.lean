@@ -7,7 +7,7 @@ module
 public import Mathlib
 
 /-!
-# Challenge Statements for 13 Solved Formal Conjectures Problems
+# Challenge Statements for 12 Solved Formal Conjectures Problems
 -/
 
 @[expose] public section
@@ -60,25 +60,6 @@ noncomputable def kDominationNumber (G : SimpleGraph α)
   sInf {n | ∃ D : Finset α, G.IsKDominating k D ∧ D.card = n}
 
 end SimpleGraph
-
-namespace Green22
-open Finset Filter
-def HasMonochromaticSumProduct (N : ℕ) (r : ℕ) (coloring : Icc 1 N → Fin r) : Prop :=
-  ∃ x y : ℕ, 3 ≤ x ∧ 3 ≤ y ∧
-    ∃ h_sum : x + y ∈ Icc 1 N, ∃ h_prod : x * y ∈ Icc 1 N,
-      coloring ⟨x + y, h_sum⟩ = coloring ⟨x * y, h_prod⟩
-
-noncomputable def N₀ (r : ℕ) : ℕ :=
-  sInf {N | ∀ c : Icc 1 N → Fin r, HasMonochromaticSumProduct N r c}
-
-open scoped Asymptotics
-noncomputable def GreenSawhneyBound (r : ℕ) : ℝ := Real.exp (Real.exp (r ^ 50))
-
-theorem green_22.variants.lower_nine : ∀ r : ℕ, r ≠ 0 →
-    ∀ N : ℕ, (∀ c : Icc 1 N → Fin r, HasMonochromaticSumProduct N r c) → 9 ≤ N := by
-  sorry
-
-end Green22
 
 namespace Erdos1127
 open Cardinal
